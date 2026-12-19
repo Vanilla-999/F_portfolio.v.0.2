@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ivan Bulak — Backend & Fullstack Developer</title>
+  <style>
+    :root {
+      --bg: #090a0f;
+      --card-bg: rgba(22, 25, 35, 0.65);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-border-hover: rgba(96, 165, 250, 0.4);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.25);
+      --accent-hover: #60a5fa;
+      --tag-bg: rgba(59, 130, 246, 0.1);
+      --tag-text: #93c5fd;
+
+      /* GitHub Dark Code Viewer Palette */
+      --gh-bg: #0d1117;
+      --gh-header: #161b22;
+      --gh-border: #30363d;
+      --gh-text: #c9d1d9;
+      --gh-muted: #8b949e;
+      --gh-line-num: #484f58;
+      --gh-tab-active: #0d1117;
+      --gh-tab-hover: rgba(177, 186, 196, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 3rem 1.5rem;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle 600px at var(--mouse-x, 50%) var(--mouse-y, 30%), rgba(59, 130, 246, 0.08), transparent 80%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 840px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Home Header */
+    header {
+      margin-bottom: 3.5rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.2);
+      color: #4ade80;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background-color: #4ade80;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #4ade80;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .name {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin-bottom: 0.4rem;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .bio {
+      color: var(--text-muted);
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      margin-bottom: 1.75rem;
+      max-width: 600px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+      color: #fff;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      gap: 1rem;
+    }
+
+    .section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .swipe-hint {
+      display: none;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      opacity: 0.75;
+      letter-spacing: 0.04em;
+    }
+
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--card-border);
+      margin: 3rem 0 2.5rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    /* Dots indicator (mobile only) */
+    .carousel-dots {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 1rem;
+    }
+
+    .carousel-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .carousel-dot.active {
+      width: 20px;
+      background: var(--accent-hover);
+      box-shadow: 0 0 8px var(--accent-glow);
+    }
+
+    @media (min-width: 640px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      backdrop-filter: blur(12px);
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--card-border-hover);
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5), 0 0 20px var(--accent-glow);
+    }
+
+    .card.disabled {
+      opacity: 0.58;
+      filter: grayscale(35%);
+    }
+
+    .card.disabled:hover {
+      transform: none;
+      border-color: var(--card-border);
+      box-shadow: none;
+    }
+
+    .card-header {
+      margin-bottom: 0.5rem;
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.55;
+    }
+
+    .tech-tags {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid rgba(59, 130, 246, 0.15);
+    }
+
+    .badge-disabled {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .card-link {
+      color: var(--accent-hover);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: gap 0.2s;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.25rem 0;
+    }
+
+    .card-link:hover {
+      gap: 0.6rem;
+    }
+
+    /* Project Detail View & Source View */
+    .detail-view {
+      animation: fadeIn 0.35s ease-out;
+    }
+
+    .back-bar {
+      margin-bottom: 1.75rem;
+    }
+
+    .detail-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .detail-title {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.75rem;
+      color: #fff;
+    }
+
+    .detail-description {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.75rem;
+      backdrop-filter: blur(12px);
+    }
+
+    .detail-description h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .detail-description p {
+      color: var(--text);
+      font-size: 0.98rem;
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+
+    /* GitHub-Style Code Viewer */
+    .code-viewer {
+      background: var(--gh-bg);
+      border: 1px solid var(--gh-border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .code-viewer-header {
+      background: var(--gh-header);
+      border-bottom: 1px solid var(--gh-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 0.75rem;
+      gap: 0.75rem;
+      min-height: 44px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .code-viewer-header::-webkit-scrollbar {
+      display: none;
+    }
+
+    .file-tabs {
+      display: flex;
+      align-items: stretch;
+      gap: 0.25rem;
+      height: 44px;
+    }
+
+    .file-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--gh-muted);
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.82rem;
+      padding: 0 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .file-tab:hover {
+      color: var(--gh-text);
+      background: var(--gh-tab-hover);
+    }
+
+    .file-tab.active {
+      color: #fff;
+      border-bottom-color: #f78166;
+      background: var(--gh-tab-active);
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--gh-border);
+      color: var(--gh-text);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #8b949e;
+    }
+
+    .copy-btn.copied {
+      color: #4ade80;
+      border-color: rgba(74, 222, 128, 0.5);
+    }
+
+    .code-content {
+      display: flex;
+      overflow-x: auto;
+      padding: 1rem 0;
+      max-height: 540px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .code-content.tall {
+      max-height: 75vh;
+    }
+
+    .line-numbers {
+      user-select: none;
+      text-align: right;
+      padding: 0 0.85rem 0 1rem;
+      color: var(--gh-line-num);
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      border-right: 1px solid rgba(48, 54, 61, 0.5);
+      flex-shrink: 0;
+    }
+
+    .code-content pre {
+      margin: 0;
+      padding: 0 1rem;
+      color: var(--gh-text);
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      white-space: pre;
+      tab-size: 2;
+      flex: 1;
+    }
+
+    .code-content code {
+      font-family: inherit;
+    }
+
+    /* Standalone Link Box (GitHub at top, Live Demo at bottom) */
+    .repo-link-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: rgba(22, 27, 34, 0.8);
+      border: 1px solid var(--gh-border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .repo-link-box.bottom-box {
+      margin-bottom: 0;
+    }
+
+    .repo-link-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .repo-link-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gh-muted);
+      font-weight: 600;
+    }
+
+    .repo-link-url {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.86rem;
+      color: var(--gh-text);
+      word-break: break-all;
+    }
+
+    footer {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      padding-bottom: env(safe-area-inset-bottom);
+      border-top: 1px solid var(--card-border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-style: italic;
+      letter-spacing: 0.02em;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .source-footer-btn {
+      font-style: normal;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .source-footer-btn:hover {
+      color: var(--text);
+      border-color: var(--card-border-hover);
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    /* ===== MOBILE ADAPTATION & SWIPE CAROUSEL ===== */
+    @media (max-width: 639px) {
+      body {
+        padding: 1.75rem 1rem calc(2rem + env(safe-area-inset-bottom));
+      }
+
+      header {
+        margin-bottom: 2.25rem;
+      }
+
+      .social-links {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+        width: 100%;
+      }
+
+      .social-links .btn {
+        padding: 0.65rem 0.5rem;
+        font-size: 0.84rem;
+      }
+
+      .section-header-row {
+        margin-bottom: 1rem;
+      }
+
+      .swipe-hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
+
+      .section-divider {
+        margin: 2.25rem 0 2rem;
+      }
+
+      /* Horizontal swipeable carousel */
+      .projects-grid {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: 1rem;
+        gap: 0.9rem;
+        margin: 0 -1rem;
+        padding: 0.25rem 1rem 0.5rem;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .projects-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .projects-grid .card {
+        flex: 0 0 88%;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        padding: 1.4rem;
+        border-radius: 16px;
+        min-height: 220px;
+      }
+
+      .projects-grid .card:hover {
+        transform: none;
+        box-shadow: none;
+      }
+
+      .carousel-dots {
+        display: flex;
+      }
+
+      .card-desc {
+        font-size: 0.92rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .tech-tags {
+        margin-bottom: 1.15rem;
+      }
+
+      .detail-description {
+        padding: 1.25rem;
+      }
+
+      .repo-link-box {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.1rem 1.2rem;
+      }
+
+      .repo-link-box .btn {
+        width: 100%;
+      }
+
+      .code-content {
+        max-height: 420px;
+      }
+
+      .code-content.tall {
+        max-height: 70vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- HOME VIEW -->
+    <div id="home-view">
+      <header>
+        <div class="status-badge">
+          <span class="status-dot"></span> Available for freelance projects
+        </div>
+
+        <h1 class="name">Ivan Bulak</h1>
+        <p class="bio">Backend & Fullstack Developer specializing in scalable web systems, clean API design, and high-performance server solutions.</p>
+        
+        <div class="social-links">
+          <a href="https://github.com/Vanilla-999" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+          <a href="https://t.me/Grifiiiiiiiit" target="_blank" rel="noopener noreferrer" class="btn">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18.717-.962 4.084-1.362 5.462-.168.58-.382.774-.588.793-.45.041-.792-.298-1.227-.583-.68-.446-1.064-.723-1.724-1.158-.763-.502-.268-.778.167-1.23.114-.118 2.093-1.92 2.132-2.084.005-.021.009-.098-.037-.139s-.114-.027-.163-.016c-.07.016-1.183.753-3.339 2.209-.316.217-.602.324-.858.318-.282-.006-.824-.16-1.227-.291-.495-.162-.888-.248-.853-.524.018-.144.217-.291.597-.442 2.34-1.02 3.902-1.693 4.686-2.02 2.23-.928 2.694-1.09 2.997-1.096.067-.001.217.016.314.095.082.067.105.158.113.223.008.065.018.214.01.332z"/></svg>
+            Telegram
+          </a>
+          <a href="mailto:bulak.ivan.thug@gmail.com" class="btn">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            Email
+          </a>
+        </div>
+      </header>
+
+      <main>
+        <div class="section-header-row">
+          <div class="section-title">Selected Projects</div>
+          <span class="swipe-hint">Swipe &harr;</span>
+        </div>
+        
+        <div class="projects-grid" id="carousel-selected">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">The Gazette</div>
+              <p class="card-desc">Minimalist digital newspaper SPA featuring daily 9×9 Sudoku, local/cloud progress sync with account authentication, and an automated Python + Gemini AI pipeline that publishes fresh editions without manual intervention.</p>
+              <div class="tech-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Gemini AI</span>
+                <span class="tag">REST API</span>
+                <span class="tag">SPA</span>
+              </div>
+            </div>
+            <a href="#project/the-gazette" class="card-link">View Project <span>&rarr;</span></a>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Minecraft Infrastructure</div>
+              <p class="card-desc">Self-hosted Minecraft Java Edition server on a repurposed Ubuntu office node with isolated Linux user execution, screen session management, port-free tunneling via playit.gg / ngrok, and DuckDNS routing.</p>
+              <div class="tech-tags">
+                <span class="tag">Ubuntu</span>
+                <span class="tag">PM2</span>
+                <span class="tag">Networking</span>
+                <span class="tag">ngrok</span>
+              </div>
+            </div>
+            <a href="#project/minecraft-infra" class="card-link">View Details <span>&rarr;</span></a>
+          </div>
+        </div>
+        <div class="carousel-dots" data-carousel="carousel-selected"></div>
+
+        <hr class="section-divider">
+
+        <div class="section-header-row">
+          <div class="section-title">In Progress / Ideas</div>
+          <span class="swipe-hint">Swipe &harr;</span>
+        </div>
+
+        <div class="projects-grid" id="carousel-ideas">
+          <div class="card disabled">
+            <div class="card-header">
+              <div class="tech-tags">
+                <span class="tag badge-disabled">In Development</span>
+              </div>
+              <div class="card-title">TV-Stick OS</div>
+              <p class="card-desc">Reviving constrained TV stick hardware by engineering a lightweight custom Linux-based operating system shell from scratch to eliminate UI lag, thermal reboots, and bloated background services.</p>
+            </div>
+          </div>
+
+          <div class="card disabled">
+            <div class="card-header">
+              <div class="tech-tags">
+                <span class="tag badge-disabled">Planned</span>
+              </div>
+              <div class="card-title">Web-Canva</div>
+              <p class="card-desc">Browser-based visual layout builder inspired by Canva that lets users compose responsive pages interactively and export clean, production-ready HTML, CSS, and component code on demand.</p>
+            </div>
+          </div>
+
+          <div class="card disabled">
+            <div class="card-header">
+              <div class="tech-tags">
+                <span class="tag badge-disabled">Planned</span>
+              </div>
+              <div class="card-title">Home GameBoy</div>
+              <p class="card-desc">End-to-end DIY handheld console project combining custom low-level display/input drivers, 3D-printed ergonomic housing, PCB wiring, and hands-on soldering for retro gaming.</p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-dots" data-carousel="carousel-ideas"></div>
+      </main>
+    </div>
+
+    <!-- PROJECT DETAIL VIEW -->
+    <div id="detail-view" class="detail-view hidden">
+      <div class="back-bar">
+        <a href="#home" class="btn">&larr; Back to Portfolio</a>
+      </div>
+
+      <div class="detail-header">
+        <h1 id="detail-title" class="detail-title"></h1>
+        <div id="detail-tags" class="tech-tags"></div>
+      </div>
+
+      <!-- GitHub Link Box (Moved to TOP) -->
+      <div class="repo-link-box">
+        <div class="repo-link-info">
+          <span class="repo-link-label">GitHub Repository</span>
+          <span id="repo-url-text" class="repo-link-url"></span>
+        </div>
+        <a id="repo-link-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          Open on GitHub &rarr;
+        </a>
+      </div>
+
+      <div class="detail-description">
+        <h3>About this project</h3>
+        <p id="detail-desc"></p>
+      </div>
+
+      <div class="section-title" style="margin-bottom: 1rem;">Source Code Preview</div>
+      <div class="code-viewer">
+        <div class="code-viewer-header">
+          <div id="file-tabs" class="file-tabs"></div>
+          <button id="copy-code-btn" class="copy-btn">Copy</button>
+        </div>
+        <div class="code-content">
+          <div id="line-numbers" class="line-numbers"></div>
+          <pre><code id="code-block"></code></pre>
+        </div>
+      </div>
+
+      <!-- Live Demo Link Box (At BOTTOM) -->
+      <div id="live-link-box" class="repo-link-box bottom-box hidden">
+        <div class="repo-link-info">
+          <span class="repo-link-label">Live Demo</span>
+          <span id="live-url-text" class="repo-link-url"></span>
+        </div>
+        <a id="live-link-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Open Live Demo &rarr;
+        </a>
+      </div>
+    </div>
+
+    <!-- WEBSITE SOURCE CODE VIEW (NO DESCRIPTION) -->
+    <div id="source-view" class="detail-view hidden">
+      <div class="back-bar">
+        <a href="#home" class="btn">&larr; Back to Portfolio</a>
+      </div>
+
+      <div class="code-viewer" style="margin-bottom: 0;">
+        <div class="code-viewer-header">
+          <div class="file-tabs">
+            <button class="file-tab active" type="button">index.html</button>
+          </div>
+          <button id="copy-source-btn" class="copy-btn">Copy</button>
+        </div>
+        <div id="source-code-content" class="code-content tall">
+          <div id="source-line-numbers" class="line-numbers"></div>
+          <pre><code id="source-code-block"></code></pre>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <span>"this money is for my morning coffee"</span>
+      <a href="#source" class="source-footer-btn">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        View source code
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    // Subtle mouse glow (desktop)
+    document.addEventListener('mousemove', (e) => {
+      document.body.style.setProperty('--mouse-x', `${e.clientX}px`);
+      document.body.style.setProperty('--mouse-y', `${e.clientY}px`);
+    });
+
+    // === MOBILE CAROUSEL DOTS ===
+    function initCarousels() {
+      document.querySelectorAll('.carousel-dots').forEach((dotsContainer) => {
+        const carouselId = dotsContainer.dataset.carousel;
+        const carousel = document.getElementById(carouselId);
+        if (!carousel) return;
+
+        const cards = Array.from(carousel.querySelectorAll('.card'));
+        if (cards.length <= 1) return;
+
+        dotsContainer.innerHTML = '';
+        cards.forEach((card, index) => {
+          const dot = document.createElement('button');
+          dot.className = `carousel-dot${index === 0 ? ' active' : ''}`;
+          dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+          dot.addEventListener('click', () => {
+            card.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+          });
+          dotsContainer.appendChild(dot);
+        });
+
+        const dots = Array.from(dotsContainer.querySelectorAll('.carousel-dot'));
+
+        let scrollTimeout;
+        carousel.addEventListener('scroll', () => {
+          clearTimeout(scrollTimeout);
+          scrollTimeout = setTimeout(() => {
+            const scrollLeft = carousel.scrollLeft;
+            let activeIdx = 0;
+            let minDiff = Infinity;
+            cards.forEach((card, idx) => {
+              const diff = Math.abs(card.offsetLeft - carousel.offsetLeft - scrollLeft);
+              if (diff < minDiff) {
+                minDiff = diff;
+                activeIdx = idx;
+              }
+            });
+            dots.forEach((d, idx) => d.classList.toggle('active', idx === activeIdx));
+          }, 40);
+        }, { passive: true });
+      });
+    }
+
+    // === PROJECTS DATA ===
+    const PROJECTS_DATA = {
+      'the-gazette': {
+        title: 'The Gazette',
+        tags: ['Python', 'Gemini AI', 'REST API', 'SPA', 'GitHub API'],
+        description: `Minimalist digital newspaper built as a responsive SPA with a classic editorial layout, interactive 9×9 Sudoku, and user profiles.
+Supports offline-first progress in localStorage with optional account auth and backend sync via REST API, paired with an automated Python/Gemini workflow that validates puzzles and commits daily editions to GitHub.`,
+        githubUrl: 'https://github.com/Vanilla-999/The-Gazette-v2.0',
+        liveUrl: 'https://the-gazette-v2-0-gets.vercel.app/',
+        files: [
+          {
+            name: 'index.html',
+            code: `<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gazette</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>📰 THE GAZETTE</h1>
+        <p class="date">20.8.2026</p>
+    </header>
+
+    <main class="content-wrapper">
+        
+        <!-- ГЛАВНАЯ СТРАНИЦА -->
+        <div id="home-view" class="page-view active">
+            
+            <section class="left-column">
+                <article class="card">
+                    <div class="card-text">
+                        <h2>Шокирующая новость</h2>
+                        <p>Криштиану Роналду не выиграет свой последний чемпионат мира.</p>
+                        <p>Сборная Португалии уступила Испании со счётом 0:1 в 1/8 финала. Единственный мяч на 90+1 минуте забил Микель Мерино.</p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="https://i.pinimg.com/736x/13/fb/0a/13fb0a461019f1f57102027226e85cde.jpg" 
+                         alt="Брауни" class="news-img">
+                    <div class="card-text">
+                        <h2>Шоколадные брауни</h2>
+                        <p><em>Брауни — десерт с хрустящей корочкой и влажной серединкой. Для лучшего вкуса используйте темный шоколад (от 70% какао).</em></p>
+                        
+                        <h3>Ингредиенты:</h3>
+                        <ul>
+                            <li>Темный шоколад — 180 г</li>
+                            <li>Сливочное масло — 180 г</li>
+                            <li>Сахар — 220 г</li>
+                            <li>Яйца — 3 шт.</li>
+                            <li>Мука — 75 г</li>
+                            <li>Соль — 1/4 ч. л.</li>
+                        </ul>
+
+                        <h3>Приготовление:</h3>
+                        <p>Растопите шоколад с маслом до однородности и дайте остыть. Взбейте яйца с сахаром и солью до растворения кристаллов. Соедините шоколадную смесь с яичной, перемешайте, добавьте просеянную муку и аккуратно вымешайте лопаткой.</p>
+                        <p>Выложите тесто в форму с пергаментом и выпекайте при 175°C около 25 минут. Важно не пересушить десерт. Полностью остудите перед нарезкой.</p>
+                    </div>
+                </article>
+            </section>
+
+            <aside class="right-column">
+                <div class="card jokes-card">
+                    <h2>Анекдот</h2>
+                    <div class="joke">
+                        <p>Кот - это ходячая реклама того, как прекрасно ты мог бы жить, если бы не долбаная работа.</p>
+                    </div>
+                </div>
+
+                <div class="card sudoku-card">
+                    <h2>Sudoku</h2>
+                    <div id="sudoku-board"></div>
+                </div>
+            </aside>
+
+        </div>
+
+       <!-- СТРАНИЦА ПРОФИЛЬ -->
+<div id="profile-view" class="page-view">
+    <div class="card profile-card">
+        <h2>👤 Профиль пользователя</h2>
+        
+        <!-- 1. Состояние: ГОСТЬ (показываем, если не вошел) -->
+        <div id="guest-profile" class="profile-state">
+            <p style="margin-bottom: 15px; color: #666;">Вы играете как Гость. Зарегистрируйтесь, чтобы сохранять свои очки на сервере!</p>
+            <button id="openAuthBtn" class="auth-btn">Войти / Регистрация</button>
+        </div>
+
+        <!-- 2. Состояние: АВТОРИЗОВАН (показываем, если вошел) -->
+        <div id="user-profile" class="profile-state" style="display: none;">
+            <p class="welcome-text" style="font-size: 1.2rem; margin-bottom: 15px;">
+                Привет, <strong id="user-nickname" style="color: #cc0000;">Игрок</strong>! 👋
+            </p>
+            <button id="logoutBtn" class="auth-btn" style="background-color: #555;">Выйти из аккаунта</button>
+        </div>
+        
+        <div class="score-card">
+            <span class="score-label">Уровень мастерства:</span>
+            <div class="score-value">
+                <span id="sudoku-score">0</span>
+                <small>pts</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+    </main>
+
+    <nav class="side-nav">
+        <a href="#home" class="nav-item active" title="Home">
+            <span class="nav-icon">☗</span>
+            <span class="nav-label">Home</span>
+        </a>
+        <a href="#profile" class="nav-item" title="Profile">
+            <span class="nav-icon">⬤</span>
+            <span class="nav-label">Profile</span>
+        </a>
+    </nav>
+
+    <footer class="main-footer">
+        <div class="footer-text">© The Gazette, 2026</div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО -->
+    <div id="authModal" class="modal-overlay">
+        <div class="modal-card">
+            <button class="modal-close" id="closeAuthBtn">&times;</button>
+
+            <div class="auth-tabs">
+                <button class="tab-btn active" id="tabLoginBtn">Вход</button>
+                <button class="tab-btn" id="tabRegisterBtn">Регистрация</button>
+            </div>
+
+            <!-- ФОРМА ВХОДА -->
+            <form id="loginForm" class="auth-form active">
+                <h2>С возвращением!</h2>
+                <div class="input-group">
+                    <input type="text" id="loginUsername" placeholder="Никнейм" required />
+                </div>
+                <div class="input-group">
+                    <input type="password" id="loginPassword" placeholder="Пароль" required />
+                </div>
+                <button type="submit" class="submit-btn">Войти в систему</button>
+            </form>
+
+            <!-- ФОРМА РЕГИСТРАЦИИ -->
+            <form id="registerForm" class="auth-form">
+                <h2>Создать аккаунт</h2>
+                <div class="input-group">
+                    <input type="text" id="regUsername" placeholder="Придумай никнейм" required />
+                </div>
+                <div class="input-group">
+                    <input type="password" id="regPassword" placeholder="Придумай пароль" required />
+                </div>
+                <button type="submit" class="submit-btn">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"><\/script>
+</body>
+</html>`
+          },
+          {
+            name: 'style.css',
+            code: `* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #FFFAFA ;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: #2c2c2c;
+    padding: 20px;
+}
+
+.main-header {
+    background: #1a1a1a;
+    color: #f0e6d3;
+    text-align: center;
+    padding: 25px 20px 15px;
+    border-bottom: 4px solid #000000; 
+    max-width: 1000px;
+    margin: 0 auto 30px;
+    border-radius: 4px;
+}
+
+.main-header h1 {
+    font-size: 3rem;
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.main-header .date {
+    font-style: italic;
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.content-wrapper {
+    display: flex;
+    gap: 25px;
+    max-width: 1000px;
+    margin: 0 auto;
+    align-items: flex-start;
+}
+
+.left-column {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.right-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.card {
+    background: #fffef9;
+    border-radius: 6px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+#sudoku-board {
+    display: grid;
+    grid-template-columns: repeat(9, 38px);
+    grid-template-rows: repeat(9, 38px);
+    gap: 1px;
+    background: #333;
+    border: 3px solid #000;
+    width: fit-content;
+    margin: 0 auto;
+}`
+          },
+          {
+            name: 'script.js',
+            code: [
+              "// --- 0. НАСТРОЙКА БЭКЭНДА ---",
+              "const API_URL = 'https://washboard-platonic-matchbook.ngrok-free.dev';",
+              "",
+              "const today = new Date().toISOString().split('T')[0];",
+              "/* SUDOKU_START */",
+              "const currentSudokuData = {",
+              "    puzzle: [[5,3,0,0,7,0,0,0,0],[6,0,0,1,9,5,0,0,0],[0,9,8,0,0,0,0,6,0],[8,0,0,0,6,0,0,0,3],[4,0,0,8,0,3,0,0,1],[7,0,0,0,2,0,0,0,6],[0,6,0,0,0,0,2,8,0],[0,0,0,4,1,9,0,0,5],[0,0,0,0,8,0,0,7,9]],",
+              "    solution: [[5,3,4,6,7,8,9,1,2],[6,7,2,1,9,5,3,4,8],[1,9,8,3,4,2,5,6,7],[8,5,9,7,6,1,4,2,3],[4,2,6,8,5,3,7,9,1],[7,1,3,9,2,4,8,5,6],[9,6,1,5,3,7,2,8,4],[2,8,7,4,1,9,6,3,5],[3,4,5,2,8,6,1,7,9]]",
+              "};",
+              "/* SUDOKU_END */",
+              "",
+              "async function saveProgressToServer(boardState, score) {",
+              "    const token = localStorage.getItem('token');",
+              "    if (!token) return;",
+              "    await fetch(`${API_URL}/api/sudoku/progress`, {",
+              "        method: 'POST',",
+              "        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },",
+              "        body: JSON.stringify({ progress: { board: boardState, score } })",
+              "    });",
+              "}"
+            ].join('\n')
+          },
+          {
+            name: 'agent.py',
+            code: `import json
+import os
+import re
+import time
+import random
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+import feedparser
+from github import Github, GithubException
+from google import genai
+from google.genai import errors as genai_errors
+
+GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
+GITHUB_TOKEN = os.environ["GITHUB_TOKEN"]
+GITHUB_REPO = os.environ.get("GITHUB_REPO", "Vanilla-999/the-gazette")
+GITHUB_BRANCH = os.environ.get("GITHUB_BRANCH", "main")
+MODEL_NAME = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+
+RSS_FEEDS = [
+    "https://naked-science.ru/feed",
+    "https://habr.com/ru/rss/news/all/all/",
+    "https://moxie.foxnews.com/feedburner/world.xml",
+]
+
+client = genai.Client(api_key=GEMINI_API_KEY)
+
+def extract_json_object(text: str) -> dict:
+    cleaned = re.sub(r"^\`\`\`(?:json)?\\s*|\\s*\`\`\`$", "", text.strip(), flags=re.S | re.I)
+    try:
+        return json.loads(cleaned)
+    except json.JSONDecodeError:
+        match = re.search(r"\\{.*\\}", cleaned, flags=re.S)
+        if not match:
+            raise
+        return json.loads(match.group(0))`
+          }
+        ]
+      },
+      'minecraft-infra': {
+        title: 'Minecraft Infrastructure',
+        tags: ['Ubuntu', 'PM2', 'Networking', 'playit.gg', 'DuckDNS'],
+        description: `Self-hosted Minecraft server (Java Edition 1.21.11, CraftBukkit) running on a custom Ubuntu Server built from salvaged office PC hardware.
+Configured with user isolation via a dedicated Linux account, background session management in screen, portless traffic tunneling through playit.gg / ngrok, and dynamic domain routing via DuckDNS.`,
+        githubUrl: 'https://github.com/Vanilla-999/maincraft',
+        files: [
+          {
+            name: 'README.md',
+            code: `# Self-Hosted Lightweight Minecraft Server Engine
+
+Infrastructure for a private vanilla Minecraft server deployed on repurposed budget hardware (Hardware Reuse / DIY Hosting).
+
+## 🛠 Tech Stack & Configuration
+
+| Parameter | Value / Specification |
+| :--- | :--- |
+| OS | Ubuntu Server |
+| Minecraft Version | 1.21.11 |
+| Network / Tunnel | Playit.gg Binary Daemon |
+| Access Format | White-list / Private (5–10 players) |
+| Host / IP | reminded-jessica.tun.ply.gg |
+| Uptime Mode | On-Demand (Non-24/7) |
+
+## 💻 Hardware
+
+The server node is assembled from decommissioned office PC components to create a compact and energy-efficient home server:
+
+- CPU: Dual-core
+- RAM: 4 GB DDR
+- Storage: 160 GB HDD
+
+## 🌐 Network Architecture
+
+Connectivity is handled by the Playit.gg binary client running as a service on Ubuntu Server. This enables secure traffic proxying without requiring a public static IP address or router port forwarding.
+
+## 🎯 Project Goals
+
+Built for demonstration and hands-on practice in:
+
+- Linux server setup and administration.
+- Testing network throughput via traffic tunneling.
+- Optimizing Java applications on constrained hardware.`
+          }
+        ]
+      }
+    };
+
+    const homeView = document.getElementById('home-view');
+    const detailView = document.getElementById('detail-view');
+    const sourceView = document.getElementById('source-view');
+
+    const detailTitle = document.getElementById('detail-title');
+    const detailTags = document.getElementById('detail-tags');
+    const detailDesc = document.getElementById('detail-desc');
+    const fileTabs = document.getElementById('file-tabs');
+    const codeContent = detailView.querySelector('.code-content');
+    const lineNumbers = document.getElementById('line-numbers');
+    const codeBlock = document.getElementById('code-block');
+    const copyBtn = document.getElementById('copy-code-btn');
+    const repoUrlText = document.getElementById('repo-url-text');
+    const repoLinkBtn = document.getElementById('repo-link-btn');
+    const liveLinkBox = document.getElementById('live-link-box');
+    const liveUrlText = document.getElementById('live-url-text');
+    const liveLinkBtn = document.getElementById('live-link-btn');
+
+    const sourceCodeContent = document.getElementById('source-code-content');
+    const sourceLineNumbers = document.getElementById('source-line-numbers');
+    const sourceCodeBlock = document.getElementById('source-code-block');
+    const copySourceBtn = document.getElementById('copy-source-btn');
+
+    let currentCodeText = '';
+    let currentSiteSourceText = '';
+    let initialRawSource = null;
+
+    // Capture clean source HTML before DOM changes
+    fetch(window.location.href.split('#')[0])
+      .then((res) => (res.ok ? res.text() : Promise.reject()))
+      .then((text) => { initialRawSource = text; })
+      .catch(() => {
+        initialRawSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      });
+
+    function renderCodeFile(file) {
+      currentCodeText = file.code;
+      codeBlock.textContent = file.code;
+      const lines = file.code.split('\n').length;
+      lineNumbers.innerHTML = Array.from({ length: lines }, (_, i) => i + 1).join('<br>');
+
+      if (codeContent) {
+        codeContent.scrollTop = 0;
+        codeContent.scrollLeft = 0;
+      }
+    }
+
+    function openProject(slug) {
+      const project = PROJECTS_DATA[slug];
+      if (!project) {
+        showHome();
+        return;
+      }
+
+      detailTitle.textContent = project.title;
+      detailDesc.textContent = project.description;
+
+      detailTags.innerHTML = project.tags
+        .map(tag => `<span class="tag">${tag}</span>`)
+        .join('');
+
+      repoUrlText.textContent = project.githubUrl;
+      repoLinkBtn.href = project.githubUrl;
+
+      if (project.liveUrl) {
+        liveUrlText.textContent = project.liveUrl;
+        liveLinkBtn.href = project.liveUrl;
+        liveLinkBox.classList.remove('hidden');
+      } else {
+        liveLinkBox.classList.add('hidden');
+      }
+
+      fileTabs.innerHTML = '';
+      project.files.forEach((file, index) => {
+        const tab = document.createElement('button');
+        tab.className = `file-tab${index === 0 ? ' active' : ''}`;
+        tab.textContent = file.name;
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('#file-tabs .file-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          renderCodeFile(file);
+        });
+        fileTabs.appendChild(tab);
+      });
+
+      if (project.files.length > 0) {
+        renderCodeFile(project.files[0]);
+      }
+
+      homeView.classList.add('hidden');
+      sourceView.classList.add('hidden');
+      detailView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function openSourceView() {
+      const src = initialRawSource || ('<!DOCTYPE html>\n' + document.documentElement.outerHTML);
+      currentSiteSourceText = src;
+      sourceCodeBlock.textContent = src;
+      const lines = src.split('\n').length;
+      sourceLineNumbers.innerHTML = Array.from({ length: lines }, (_, i) => i + 1).join('<br>');
+
+      if (sourceCodeContent) {
+        sourceCodeContent.scrollTop = 0;
+        sourceCodeContent.scrollLeft = 0;
+      }
+
+      homeView.classList.add('hidden');
+      detailView.classList.add('hidden');
+      sourceView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function showHome() {
+      detailView.classList.add('hidden');
+      sourceView.classList.add('hidden');
+      homeView.classList.remove('hidden');
+    }
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(currentCodeText);
+        copyBtn.textContent = 'Copied!';
+        copyBtn.classList.add('copied');
+        setTimeout(() => {
+          copyBtn.textContent = 'Copy';
+          copyBtn.classList.remove('copied');
+        }, 1500);
+      } catch (err) {
+        copyBtn.textContent = 'Error';
+      }
+    });
+
+    copySourceBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(currentSiteSourceText);
+        copySourceBtn.textContent = 'Copied!';
+        copySourceBtn.classList.add('copied');
+        setTimeout(() => {
+          copySourceBtn.textContent = 'Copy';
+          copySourceBtn.classList.remove('copied');
+        }, 1500);
+      } catch (err) {
+        copySourceBtn.textContent = 'Error';
+      }
+    });
+
+    function handleRoute() {
+      const hash = window.location.hash;
+      if (hash.startsWith('#project/')) {
+        const slug = hash.replace('#project/', '');
+        openProject(slug);
+      } else if (hash === '#source') {
+        openSourceView();
+      } else {
+        showHome();
+      }
+    }
+
+    window.addEventListener('hashchange', handleRoute);
+    window.addEventListener('DOMContentLoaded', () => {
+      initCarousels();
+      handleRoute();
+    });
+  </script>
+</body>
+</html>
